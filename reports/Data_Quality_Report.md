@@ -3,12 +3,15 @@
 
 ### 1. Project Overview
 
-This report documents the initial data exploration and quality assessment of the three datasets used in the Telecom Network Analytics project.
+This report documents the data exploration, quality assessment, and preprocessing performed on the three datasets used in the Telecom Network Analytics project.
 
 The datasets are:
+
 1. `subscriber_profile.csv`
 2. `network_sessions.csv`
 3. `subscriber_interactions.csv`
+
+PySpark was used for data exploration, transformation, validation, and storage of the processed datasets.
 
 ### 2. Dataset Summary
 
@@ -21,15 +24,23 @@ The datasets are:
 
 ### 3. Schema and Data Type Analysis
 
-The schemas were inspected using PySpark's `printSchema()` function.
+The original schemas were inspected using PySpark's `printSchema()` function.
 
-**Observations:**
+**Issues identified:**
 
-- `imsi_number` is inferred as `double`, but it should be stored as `string` because it is an identification number.
-- `msisdn` is inferred as `long`, but it should preferably be stored as `string` because it represents a mobile number.
-- Timestamp columns are currently stored as `string` and require conversion into proper timestamp types.
-- Boolean columns such as `roaming_flag`, `churn_flag`, and `session_drop_flag` are correctly inferred.
-- Numeric columns such as `download_mb`, `upload_mb`, `latency_ms`, and `recharge_amount` have appropriate numeric data types.
+- `imsi_number` was inferred as `double`, but it should be stored as `string` because it is an identification number.
+- `msisdn` was inferred as `long`, but it should preferably be stored as `string` because it represents a mobile number.
+- Timestamp columns were initially stored as strings and required conversion.
+- Numeric and Boolean columns were checked to ensure appropriate data types.
+
+**Preprocessing performed:**
+
+- `imsi_number` and `msisdn` were preserved as strings.
+- Timestamp columns were converted into proper timestamp types.
+- Numeric columns were cast to appropriate numeric types.
+- Boolean columns were converted to Boolean types.
+
+**Important observation:** The original `imsi_number` values were represented in scientific notation in the source CSV. Any precision already lost in the original source cannot be recovered during preprocessing.
 
 ### 4. Missing Value Analysis
 
@@ -58,19 +69,19 @@ Missing values were checked using PySpark's `isNull()` and `count()` functions.
 - Recharge records contain null values in complaint-related columns.
 - Complaint records contain null values in recharge-related columns.
 - One complaint has no resolution timestamp because it is unresolved/escalated.
-- These null values are meaningful and should not be removed blindly.
+- These null values are meaningful and were preserved instead of being removed or blindly replaced.
 
 ### 5. Duplicate Record Analysis
 
-Duplicate records were checked using `dropDuplicates()`.
+Duplicate records were checked using `dropDuplicates()` and identifier-level checks.
 
-| Dataset | Duplicate Records |
+| Dataset | Completely Duplicate Rows |
 |---|---:|
 | Subscriber Profile | 0 |
 | Network Sessions | 0 |
 | Subscriber Interactions | 0 |
 
-**Finding:** No completely duplicated rows were found in any of the three datasets.
+Additional checks found no duplicate session IDs or interaction IDs.
 
 ### 6. Descriptive Statistics
 
@@ -88,30 +99,85 @@ These statistics provide an initial understanding of network usage and performan
 
 ### 7. Data Quality Issues Identified
 
-The following issues require attention during preprocessing:
+The initial exploration identified the following issues:
 
-1. Correct the data types of `imsi_number` and `msisdn`.
-2. Convert string-based timestamp columns into proper timestamp types.
-3. Validate numeric values and boolean fields.
-4. Preserve meaningful null values in recharge and complaint records.
-5. Verify identifier uniqueness and relationships between datasets.
+1. Incorrect inferred data types for `imsi_number` and `msisdn`.
+2. String-based timestamp columns requiring conversion.
+3. Numeric and Boolean columns requiring type validation.
+4. Meaningful null values in recharge and complaint records.
+5. The need to verify identifier uniqueness and relationships between datasets.
 
-### 8. Preprocessing Plan
+### 8. Data Preprocessing and Transformation
 
-The following activities will be performed in the next stage:
+The three datasets were preprocessed using PySpark.
 
-1. Load the original CSV files using PySpark.
-2. Correct identifier data types.
-3. Parse timestamp columns using appropriate date formats.
-4. Validate and clean inconsistent or invalid values.
-5. Preserve legitimate null values.
-6. Save the processed datasets in the `dataset/processed/` directory.
-7. Verify the final processed datasets.
+**8.1 Subscriber Profile**
 
-### 9. Conclusion
+- Re-read the dataset using an explicit schema with identifier columns stored as strings.
+- Converted `activation_timestamp` into timestamp format using `yyyy-MM-dd H.mm.ss`.
+- Converted `roaming_flag` and `churn_flag` into Boolean types.
+- Verified that all 6 records were retained.
+- No missing values were found.
 
-All three datasets were successfully loaded and explored using PySpark. The initial analysis identified no completely duplicated rows and no missing values in the subscriber profile or network sessions datasets.
+**8.2 Network Sessions**
 
-The null values in the interactions dataset are largely associated with different interaction types and should be preserved.
+- Loaded the CSV columns as strings before applying explicit transformations.
+- Converted `session_start_time` and `session_end_time` into timestamp types using `dd-MM-yyyy H.mm`.
+- Converted consumption, signal, latency, packet loss, and congestion columns into appropriate numeric types.
+- Converted `session_drop_flag` into Boolean type.
+- Derived a new column, `session_duration_minutes`, using the difference between session end and start timestamps.
+- Verified that all 18 records were retained.
+- No null timestamps, duplicate session IDs, or invalid session durations were found.
 
-The datasets are ready for the preprocessing stage, where data types, timestamps, and data quality will be handled before performing analytical queries.
+**8.3 Subscriber Interactions**
+
+- Converted `interaction_timestamp` and `resolution_timestamp` into timestamp types using `dd-MM-yyyy H.mm`.
+- Verified that all 17 interaction timestamps were successfully parsed.
+- Preserved legitimate null values in recharge and complaint-related columns.
+- Retained 14 recharge records and 3 complaint records.
+- Verified that no duplicate interaction IDs or resolution timestamps earlier than their interaction timestamps were found.
+
+### 9. Processed Data Storage and Validation
+
+The cleaned datasets were successfully saved as CSV files using PySpark.
+
+**Output directory structure:**
+
+```text
+dataset/
+├── original/
+│   ├── subscriber_profile.csv
+│   ├── network_sessions.csv
+│   └── subscriber_interactions.csv
+└── processed/
+    ├── subscriber_profile/
+    │   ├── part-*.csv
+    │   └── _SUCCESS
+    ├── network_sessions/
+    │   ├── part-*.csv
+    │   └── _SUCCESS
+    └── subscriber_interactions/
+        ├── part-*.csv
+        └── _SUCCESS
+```
+
+**Final record count validation:**
+
+| Dataset | Expected Records | Processed Records | Status |
+|---|---:|---:|---|
+| Subscriber Profile | 6 | 6 | Passed |
+| Network Sessions | 18 | 18 | Passed |
+| Subscriber Interactions | 17 | 17 | Passed |
+| **Total** | **41** | **41** | **Passed** |
+
+All three processed datasets were successfully written, and their record counts matched the original datasets.
+
+### 10. Conclusion
+
+All three datasets were successfully explored, cleaned, transformed, and stored using PySpark.
+
+The preprocessing stage corrected identifier and data types, parsed timestamps, derived session duration, and preserved meaningful null values. Duplicate and data validation checks were also completed.
+
+The final validation confirmed that all 41 records were retained across the three processed datasets.
+
+The datasets are now ready for the next stage: analytical queries and telecom network performance analysis using PySpark, Pandas, and Spark SQL.
