@@ -1,0 +1,18 @@
+interaction_id,subscriber_id,interaction_timestamp,interaction_type,interaction_category,recharge_amount,recharge_channel,recharge_status,validity_days,complaint_priority,resolution_timestamp,resolution_status
+INT_001,SUB_001,01-10-2026 9.00,Recharge,Recharge,299,UPI,Successful,28,,,
+INT_002,SUB_001,29-10-2026 10.00,Recharge,Recharge,299,App,Failed,28,,,
+INT_003,SUB_001,29-10-2026 10.05,Recharge,Recharge,299,UPI,Successful,28,,,
+INT_004,SUB_002,05-10-2026 12.00,Recharge,Recharge,599,App,Successful,30,,,
+INT_005,SUB_003,15-09-2026 11.00,Recharge,Recharge,199,Retailer,Successful,28,,,
+INT_006,SUB_003,10-11-2026 14.00,Recharge,Recharge,199,UPI,Failed,28,,,
+INT_007,SUB_003,12-11-2026 15.30,Recharge,Recharge,199,App,Failed,28,,,
+INT_008,SUB_003,15-11-2026 16.45,Recharge,Recharge,199,Website,Failed,28,,,
+INT_009,SUB_004,01-11-2026 8.30,Recharge,Recharge,479,UPI,Successful,56,,,
+INT_010,SUB_005,01-08-2026 10.00,Recharge,Recharge,239,UPI,Successful,28,,,
+INT_011,SUB_005,11-08-2026 10.00,Recharge,Recharge,239,UPI,Successful,28,,,
+INT_012,SUB_005,31-08-2026 10.00,Recharge,Recharge,239,App,Successful,28,,,
+INT_013,SUB_005,05-10-2026 10.00,Recharge,Recharge,239,Website,Successful,28,,,
+INT_014,SUB_006,02-11-2026 9.00,Recharge,Recharge,149,Retailer,Successful,20,,,
+INT_015,SUB_006,10-11-2026 11.00,Complaint,Network,,,,,High,11-11-2026 10.00,Resolved
+INT_016,SUB_006,12-11-2026 13.20,Complaint,Network,,,,,High,13-11-2026 15.00,Resolved
+INT_017,SUB_006,14-11-2026 17.45,Complaint,Network,,,,,Critical,,Escalated

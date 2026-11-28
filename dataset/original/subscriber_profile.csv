@@ -1,0 +1,7 @@
+subscriber_id,imsi_number,msisdn,activation_timestamp,circle_code,tariff_plan,device_type,roaming_flag,acquisition_channel,churn_flag
+SUB_001,4.0445E+14,9876543201,2025-01-15 10.00.00,MH,Prepaid,5G,TRUE,Online,FALSE
+SUB_002,4.0445E+14,9876543202,2025-02-20 14.30.00,MH,Postpaid,5G,FALSE,Retailer,FALSE
+SUB_003,4.0445E+14,9876543203,2025-03-10 9.15.00,DL,Prepaid,4G,FALSE,Franchise,TRUE
+SUB_004,4.0445E+14,9876543204,2025-04-05 16.45.00,DL,Prepaid,5G,TRUE,Online,FALSE
+SUB_005,4.0445E+14,9876543205,2025-05-12 11.20.00,KA,Enterprise,IoT,FALSE,Franchise,FALSE
+SUB_006,4.0445E+14,9876543206,2025-06-18 18.00.00,KA,Prepaid,4G,FALSE,Retailer,TRUE
