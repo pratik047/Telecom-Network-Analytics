@@ -21,16 +21,15 @@ Level 3: Intermediate (11–15)
 Intermediate
 No.	Practice question	Dataset
 11	Find subscribers who experienced more than 2 dropped sessions.	Profile + Sessions
-12	Calculate average session duration and dropped-session percentage for roaming vs non-roaming subscribers.	Profile + Sessions
-13	Find subscribers who made at least 2 failed recharge attempts but had no successful recharge.	Profile + Interactions
-14	Identify subscribers whose total data consumption (download + upload) is greater than the overall average subscriber consumption.	Sessions
-15	Find subscribers who raised complaints that remain unresolved or escalated. Display subscriber ID, complaint priority, and interaction date.	Profile + Interactions
+12	Calculate the average session duration and dropped-session percentage for roaming versus non-roaming subscribers.	Profile + Sessions
+13	Find subscribers who have made at least 3 failed recharge attempts but have no successful recharge in the last 30 days.	Profile + Interactions
+14	Calculate the percentage of successful recharge attempts for each subscriber and rank subscribers within each telecom circle.	Profile + Interactions
+15	Identify subscribers whose latest session duration is greater than their average historical session duration.	Sessions
 
 Level 4: Advanced (16–20)
-Advanced
 No.	Practice question	Dataset
-16	Find the top 3 subscribers with the highest total data consumption within each circle.	Profile + Sessions
-17	Identify subscribers whose latest session duration is greater than their average historical session duration.	Sessions
-18	Find subscribers whose last 3 recharge intervals have continuously increased.	Interactions
-19	Identify subscribers who raised at least 2 complaints within any 7-day period.	Interactions
-20	Find subscribers whose monthly data consumption has continuously decreased for 3 consecutive months.	Sessions
+16	Find subscribers whose recharge intervals have progressively increased over their last 4 recharge transactions.	Interactions
+17	Identify subscribers who raised at least 3 network complaints within 7 days.	Interactions
+18	Identify subscribers whose data consumption has continuously decreased for 3 consecutive months.	Sessions
+19	Find the top 3 subscribers with the highest total data consumption within each telecom circle.	Profile + Sessions
+20	Identify subscribers who have used 3 or more distinct access technologies.	Sessions
